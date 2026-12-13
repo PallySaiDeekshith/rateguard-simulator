@@ -28,6 +28,17 @@ Imagine a SaaS company offering a public developer API where each developer rece
 
 ---
 
+## Advantages of Rate Limiting
+
+- **Blocks Bot Attacks & Automated Scraping:** Stops malicious bots from scraping product catalogs, spamming endpoints, or harvesting data at machine speed.
+- **Mitigates DDoS & Brute-Force Attempts:** Absorbs and drops application-layer (L7) traffic floods, login/password guessing, and OTP-spamming attacks before they reach core business logic.
+- **Protects Server & Database Stability:** Prevents sudden traffic bursts or accidental infinite loops in a developer's client code from exhausting CPU, memory, or database connection pools.
+- **Prevents the "Noisy Neighbor" Problem:** Isolates traffic quotas per API key so one aggressive client cannot slow down or take down the API for other paying users.
+- **Controls Cloud & Downstream API Costs:** Caps runaway autoscaling bills, bandwidth spikes, and expensive third-party API/LLM calls triggered by excessive requests.
+- **Enables Tiered API Plans & Fair Usage:** Lets public API providers cleanly offer different rate quotas across Free, Pro, and Enterprise developer tiers.
+
+---
+
 ## Architecture
 
 ```
