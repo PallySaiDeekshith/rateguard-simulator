@@ -276,22 +276,23 @@ RateGuard is deployed on **Vercel** using [vercel.json](vercel.json) (**Vercel S
 - **Single-Node In-Memory Storage:** Uses JavaScript `Map` instances rather than Redis or a database. State resets when the backend restarts and is not shared across multiple server instances (in production, Redis + Lua scripts provide atomic distributed state).
 - **Sliding Window Approximation:** Sliding Window Counter assumes uniform traffic across the previous fixed window. Under extreme clustering at the very end of the previous window, it can allow 1 extra request near the boundary (as shown in the benchmark: 11 vs. 10).
 - **Single-Tenant Simulator Session:** Designed for educational exploration without authentication or multi-user session separation.
+
 ## 📸 Project Screenshots
 
 ### 1. Dashboard Overview
-![Dashboard Overview](screenshots/dashboard.jpg.jpg)
+![Dashboard Overview](./screenshots/dashboard.jpg)
 
 ### 2. Manual Request Simulator
-![Manual Request Simulator](screenshots/manual-simulator.jpg.jpg)
+![Manual Request Simulator](./screenshots/manual-simulator.jpg)
 
 ### 3. Algorithm Comparison
-![Algorithm Comparison](screenshots/algorithm-comparison.jpg.jpg)
+![Algorithm Comparison](./screenshots/algorithm-comparison.jpg)
 
 ### 4. Boundary Burst Demonstration
-![Boundary Burst Demonstration](screenshots/boundary-burst.jpg.jpg)
+![Boundary Burst Demonstration](./screenshots/boundary-burst.jpg)
 
 ### 5. Benchmark Results
-![Benchmark Results](screenshots/benchmark-results.jpg.jpg)
+![Benchmark Results](./screenshots/benchmark-results.jpg)
 
 ### 6. Algorithm Explanation
-![Algorithm Explanation](screenshots/algorithm-explanation.jpg.jpg)
+![Algorithm Explanation](./screenshots/algorithm-explanation.jpg)
