@@ -1,0 +1,17 @@
+{
+  "name": "rateguard-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Backend API and rate-limiting algorithms for RateGuard",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "benchmark": "node src/benchmarkCli.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
