@@ -1,5 +1,8 @@
 # RateGuard – Public API Rate Limiting Simulator
 
+**Live Demo:** https://rateguard-simulator.vercel.app  
+**Repository:** https://github.com/PallySaiDeekshith/rateguard-simulator
+
 RateGuard is a full-stack educational engineering simulator that demonstrates how public API providers protect their infrastructure from traffic spikes and enforce fair usage across API keys. It implements **Fixed Window Counter**, **Sliding Window Counter**, and **Token Bucket** from scratch on a Node.js + Express backend, compares them against a **Naive Sliding Window Log** baseline in real microbenchmarks, and visualizes every decision in a React + Tailwind CSS + Recharts dashboard.
 
 ---
@@ -30,6 +33,7 @@ Imagine a SaaS company offering a public developer API where each developer rece
 ```
 rateguard/
 ├── package.json                          # Root convenience scripts
+├── vercel.json                           # Vercel Services config (Vite frontend + Express API)
 ├── README.md
 ├── backend/
 │   ├── package.json
@@ -122,7 +126,8 @@ rateguard/
 
 ## API Documentation
 
-Base URL: `http://localhost:5000/api` (proxied at `/api` by Vite in development).
+- **Production Base URL:** `https://rateguard-simulator.vercel.app/api`
+- **Local Development Base URL:** `http://localhost:5000/api` (proxied at `/api` by Vite in development)
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -228,13 +233,21 @@ Measured locally on Node.js `v24.21.0` using `process.hrtime.bigint()` against i
 
 ## Application Views (UI Overview)
 
-Once running at `http://localhost:5173`, the dashboard provides six views via a responsive sidebar:
+Once opened at **https://rateguard-simulator.vercel.app** (or locally at `http://localhost:5173`), the dashboard provides six views via a responsive sidebar:
 1. **Overview** – Four KPI summary cards, *How to use this simulator* guide, *Requests Over Time* line chart, *Allowed vs. Blocked* bar chart, and live comparison table.
 2. **Manual Simulator** – API key selector/custom key creator, live policy controls, `Send Request` / `Send 5` / `Send 10` / `Reset`, simulated time advancement (`+1s`, `+2s`, `+5s`, `+10s`, `+Custom`), three side-by-side status cards, and a real-time request history table.
 3. **Algorithm Comparison** – Live session comparison chart, allowance percentage bars, and an 8-row architectural trade-off matrix.
 4. **Boundary Burst Demo** – Interactive generator placing bursts immediately before and after a window boundary with visual timelines and rolling-window peak counters.
 5. **Benchmark Results** – Configurable `1,000–25,000` request benchmark runner with execution time, allow/block, and rolling-window charts.
 6. **Algorithm Explanation** – Beginner-friendly walkthroughs with an interactive Sliding Window weight slider and an interactive Token Bucket visualizer.
+
+---
+
+## Deployment
+
+RateGuard is deployed on **Vercel** using [vercel.json](vercel.json) (**Vercel Services**, in Beta), serving the Vite React SPA at `/` and routing `/api/*` to the Express backend on Node.js Fluid Compute:
+
+- **Live Production URL:** https://rateguard-simulator.vercel.app
 
 ---
 
