@@ -7,3 +7,12 @@
     color: #0f172a;
   }
 }
+@layer base {
+  button {
+    transition: all 0.2s ease-in-out;
+  }
+
+  button:hover {
+    cursor: pointer;
+  }
+}
