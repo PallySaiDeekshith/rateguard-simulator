@@ -2,7 +2,8 @@
 
 **Live Demo:** https://rateguard-simulator.vercel.app  
 **Repository:** https://github.com/PallySaiDeekshith/rateguard-simulator
-**Project Demo Video:**
+Project Demo Video:
+
 https://github.com/user-attachments/assets/b6f85b68-8e60-4dd5-94e8-4f05b1b8b2c3
 
 RateGuard is a full-stack educational engineering simulator that demonstrates how public API providers protect their infrastructure from traffic spikes and enforce fair usage across API keys. It implements **Fixed Window Counter**, **Sliding Window Counter**, and **Token Bucket** from scratch on a Node.js + Express backend, compares them against a **Naive Sliding Window Log** baseline in real microbenchmarks, and visualizes every decision in a React + Tailwind CSS + Recharts dashboard.
